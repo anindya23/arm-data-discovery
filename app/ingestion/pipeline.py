@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 
 from app.core.config import Settings
 from app.core.logging import get_logger
+from app.ingestion.deduplicator import MetadataDeduplicator
 from app.ingestion.metadata_loader import MetadataLoader
 from app.ingestion.metadata_parser import MetadataParser
 from app.ingestion.normalizer import normalize_metadata
@@ -22,6 +23,7 @@ class IngestionPipeline:
     def __init__(self, settings: Settings):
         self.settings = settings
         self.parser = MetadataParser()
+        self.deduplicator = MetadataDeduplicator()
 
     def run(
         self,
@@ -112,7 +114,9 @@ class IngestionPipeline:
                         url,
                     )
 
-        output = list(records.values())
+        all_records = list(records.values())
+        deduplication_result = self.deduplicator.deduplicate(all_records)
+        output_records = deduplication_result.records
 
         report = {
             "started_at": started_at.isoformat(),
@@ -123,15 +127,21 @@ class IngestionPipeline:
             ),
             "discovered_urls": len(discovered),
             "selected_urls": len(selected),
-            "successful_records": len(output),
+            "successful_records": len(all_records) + duplicates,
             "failed_records": len(failures),
             "duplicate_records": duplicates,
-            "records_with_doi": sum(bool(record.doi) for record in output),
-            "records_with_sites": sum(bool(record.sites) for record in output),
+            "records_with_doi": sum(bool(record.doi) for record in output_records),
+            "records_with_sites": sum(bool(record.sites) for record in output_records),
             "records_with_description": sum(
-                bool(record.description) for record in output
+                bool(record.description) for record in output_records
             ),
             "failures": failures,
+            "normalized_records_before_deduplication": (
+                deduplication_result.input_count
+            ),
+            "unique_metadata_records": len(output_records),
+            "duplicate_content_records": deduplication_result.duplicate_count,
+            "unique_scientific_products": deduplication_result.unique_product_count,
         }
 
         run_id = started_at.strftime("%Y%m%dT%H%M%S%fZ")
@@ -146,24 +156,24 @@ class IngestionPipeline:
             self.settings.reports_dir / "ingestion_report.json",
         )
 
-        if not output:
+        if not output_records:
             raise RuntimeError(
                 "No records were successfully ingested. "
                 "Existing catalog has not been replaced."
             )
 
         save_jsonl(
-            output,
+            output_records,
             self.settings.processed_data_dir / "metadata.jsonl",
         )
 
         save_csv(
-            output,
+            output_records,
             self.settings.processed_data_dir / "metadata.csv",
         )
 
         save_jsonl(
-            output,
+            output_records,
             self.settings.processed_data_dir / "snapshots" / f"metadata-{run_id}.jsonl",
         )
 
