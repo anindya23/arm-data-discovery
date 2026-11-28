@@ -12,25 +12,12 @@ from tenacity import (
 
 from app.core.config import Settings
 from app.core.logging import get_logger
+from app.core.xml_utils import (
+    safe_xml_root,
+    xpath_texts,
+)
 
 logger = get_logger(__name__)
-
-
-def safe_xml_root(content: bytes) -> etree._Element:
-    parser = etree.XMLParser(
-        resolve_entities=False,
-        no_network=True,
-        load_dtd=False,
-        recover=False,
-        huge_tree=False,
-    )
-
-    root = etree.fromstring(content, parser=parser)
-
-    if root.getroottree().docinfo.doctype:
-        raise ValueError("XML documents containing DTDs are not accepted")
-
-    return root
 
 
 def is_retryable(error: BaseException) -> bool:
@@ -154,12 +141,15 @@ class MetadataLoader:
         if root_name != "urlset":
             raise ValueError(f"Unsupported sitemap type: {root_name}")
 
-        locations = root.xpath("./*[local-name()='url']/*[local-name()='loc']/text()")
+        locations = xpath_texts(
+            root,
+            "./*[local-name()='url']/*[local-name()='loc']/text()",
+        )
 
         urls: list[str] = []
 
         for location in locations:
-            candidate = str(location).strip()
+            candidate = location.strip()
             path = urlsplit(candidate).path
 
             if path.endswith(".xml"):

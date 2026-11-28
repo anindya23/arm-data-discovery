@@ -2,7 +2,10 @@ import hashlib
 import re
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlsplit
+
+from pydantic import HttpUrl
 
 from app.models.metadata import (
     ARMMetadata,
@@ -123,7 +126,12 @@ def normalize_metadata(
 
     url_path = urlsplit(source_url).path
 
-    record_type = "product" if "/metadata/guc/xml/" in url_path else "unknown"
+    record_type: Literal[
+        "product",
+        "datastream",
+        "campaign",
+        "unknown",
+    ] = "product" if "/metadata/guc/xml/" in url_path else "unknown"
 
     return ARMMetadata(
         record_id=record_id,
@@ -140,7 +148,7 @@ def normalize_metadata(
         access_urls=parsed.get("access_urls", []),
         warnings=warnings,
         provenance=SourceProvenance(
-            source_url=source_url,
+            source_url=HttpUrl(source_url),
             retrieved_at=(retrieved_at or datetime.now(UTC)),
             content_sha256=hashlib.sha256(content).hexdigest(),
             raw_file=str(raw_file),

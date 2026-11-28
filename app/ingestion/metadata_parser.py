@@ -2,7 +2,11 @@ import re
 
 from lxml import etree
 
-from app.ingestion.metadata_loader import safe_xml_root
+from app.core.xml_utils import (
+    safe_xml_root,
+    to_text,
+    xpath_elements,
+)
 
 
 def clean_text(value: str) -> str:
@@ -10,7 +14,7 @@ def clean_text(value: str) -> str:
 
 
 def element_text(element: etree._Element) -> str:
-    return clean_text(" ".join(element.itertext()))
+    return clean_text(" ".join(to_text(value) for value in element.itertext()))
 
 
 def extract_values(
@@ -18,13 +22,22 @@ def extract_values(
     xpath: str,
 ) -> list[str]:
 
-    values = []
+    values: list[str] = []
 
-    for node in element.xpath(xpath):
+    result = element.xpath(xpath)
+
+    if not isinstance(result, list):
+        raise TypeError(f"Expected an XPath node list: {xpath}")
+
+    for node in result:
         if isinstance(node, etree._Element):
             value = element_text(node)
+
+        elif isinstance(node, (str, bytes)):
+            value = clean_text(to_text(node))
+
         else:
-            value = clean_text(str(node))
+            raise TypeError(f"Unsupported XPath result: {type(node)}")
 
         if value:
             values.append(value)
@@ -46,6 +59,7 @@ class MetadataParser:
     VERSION = "1.0.0"
 
     def parse(self, content: bytes) -> dict:
+
         root = safe_xml_root(content)
 
         root_name = etree.QName(root).localname
@@ -56,7 +70,10 @@ class MetadataParser:
         }:
             raise ValueError(f"Unsupported metadata root: {root_name}")
 
-        identification = root.xpath("./*[local-name()='identificationInfo']/*")
+        identification = xpath_elements(
+            root,
+            "./*[local-name()='identificationInfo']/*",
+        )
 
         if not identification:
             raise ValueError("Record has no identification information")
@@ -115,9 +132,12 @@ class MetadataParser:
             "/*[local-name()='name']",
         )
 
-        temporal_extents = []
+        temporal_extents: list[dict[str, str | None]] = []
 
-        for extent in info.xpath(".//*[local-name()='TimePeriod']"):
+        for extent in xpath_elements(
+            info,
+            ".//*[local-name()='TimePeriod']",
+        ):
             start = first_value(
                 extent,
                 ".//*[local-name()='beginPosition']",
@@ -136,12 +156,15 @@ class MetadataParser:
                     }
                 )
 
-        warnings = []
+        warnings: list[str] = []
 
-        geographic_extents = []
+        geographic_extents: list[dict[str, float]] = []
 
-        for bbox in info.xpath(".//*[local-name()='EX_GeographicBoundingBox']"):
-            result = {}
+        for bbox in xpath_elements(
+            info,
+            ".//*[local-name()='EX_GeographicBoundingBox']",
+        ):
+            result: dict[str, float] = {}
 
             fields = {
                 "west": "westBoundLongitude",
@@ -176,7 +199,7 @@ class MetadataParser:
 
         doi_candidates = citation_codes + access_urls
 
-        doi = None
+        doi: str | None = None
 
         for value in doi_candidates:
             match = re.search(
