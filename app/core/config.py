@@ -41,6 +41,25 @@ class Settings(BaseSettings):
         le=1000,
     )
 
+    # Scientific data processing
+    netcdf_data_dir: Path = Path("data/raw/netcdf")
+
+    scientific_fixture_dir: Path = Path("data/fixtures/netcdf")
+
+    scientific_manifest_path: Path = Path("configs/scientific_manifest.json")
+
+    netcdf_engine: str = "netcdf4"
+
+    max_netcdf_file_bytes: int = Field(
+        default=268435456,
+        gt=0,
+    )
+
+    max_statistics_elements: int = Field(
+        default=100000,
+        gt=0,
+    )
+
     raw_metadata_dir: Path = Path("data/raw/metadata")
 
     processed_data_dir: Path = Path("data/processed")

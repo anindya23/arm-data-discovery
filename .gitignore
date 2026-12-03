@@ -38,6 +38,6 @@ data/fixtures/
 # ML artifacts -- future phases
 mlruns/
 mlartifacts/
-models/
+/models/
 checkpoints/
 *.gguf
