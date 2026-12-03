@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "path": "data/fixtures/netcdf/demo_met_20260101.nc",
+      "source_kind": "synthetic",
+      "source_reference": "scripts/create_sample_netcdf.py",
+      "product_id": "demo-met",
+      "association_verified": false,
+      "association_evidence": null
+    }
+  ]
+}

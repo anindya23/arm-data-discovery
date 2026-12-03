@@ -1,0 +1,21 @@
+
+{
+  "files": [
+    {
+      "path": "data/raw/netcdf/sgpmetE1.b1.19950906.000000.cdf",
+      "source_kind": "arm",
+      "source_reference": "ARM Data Discovery",
+      "product_id": null,
+      "association_verified": false,
+      "association_evidence": null
+    },
+    {
+      "path": "data/raw/netcdf/nsa30ecorE10.b1.20170704.000000.cdf",
+      "source_kind": "arm",
+      "source_reference": "ARM Data Discovery",
+      "product_id": "30ecor",
+      "association_verified": true,
+      "association_evidence": "Exact product-level match: NetCDF global attribute platform_id=30ecor matches catalog source_identifier=30ecor; NetCDF doi=10.5439/1025039 matches catalog DOI=10.5439/1025039. NetCDF averaging_interval=30 minutes agrees with catalog title. Catalog source: https://www.archive.arm.gov/metadata/guc/xml/30ecor.xml. Datastream nsa30ecorE10.b1 is identified by the NetCDF global attributes; facility-level catalog association is not established."
+    }
+  ]
+}

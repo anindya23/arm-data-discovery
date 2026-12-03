@@ -17,6 +17,11 @@ dependencies = [
     "pandas>=2.2,<3",
     "tenacity>=8.2,<10",
     "python-dotenv>=1,<2",
+    "numpy>=1.26,<3",
+    "xarray>=2024.6,<2027",
+    "netCDF4>=1.6,<2",
+    "cftime>=1.6,<2",
+    "matplotlib>=3.8,<4",
 ]
 
 [project.optional-dependencies]
