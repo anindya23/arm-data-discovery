@@ -14,6 +14,9 @@ from app.models.scientific import (
 )
 from app.scientific.enrichment import enrich_metadata
 from app.scientific.netcdf_reader import NetCDFReader
+from app.scientific.validation import (
+    validate_product_associations,
+)
 
 logger = get_logger(__name__)
 
@@ -219,7 +222,12 @@ class ScientificPipeline:
         else:
             output_path = self.settings.processed_data_dir / "scientific_files.jsonl"
 
-            products = load_jsonl(self.settings.processed_data_dir / "metadata.jsonl")
+            products = load_jsonl(self.settings.product_catalog_path)
+
+            validate_product_associations(
+                products,
+                output,
+            )
 
             enriched = enrich_metadata(
                 products,

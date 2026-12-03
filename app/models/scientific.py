@@ -31,14 +31,8 @@ class VariableStatistics(BaseModel):
 
     @model_validator(mode="after")
     def validate_counts(self) -> "VariableStatistics":
-        if (
-            self.valid_elements
-            + self.missing_elements
-            != self.total_elements
-        ):
-            raise ValueError(
-                "Inconsistent observation counts"
-            )
+        if self.valid_elements + self.missing_elements != self.total_elements:
+            raise ValueError("Inconsistent observation counts")
 
         return self
 
@@ -59,23 +53,15 @@ class ScientificVariableMetadata(BaseModel):
 
     units: str | None = None
 
-    dimensions: list[str] = Field(
-        default_factory=list
-    )
+    dimensions: list[str] = Field(default_factory=list)
 
-    shape: list[int] = Field(
-        default_factory=list
-    )
+    shape: list[int] = Field(default_factory=list)
 
     dtype: str
 
-    attributes: dict[str, Any] = Field(
-        default_factory=dict
-    )
+    attributes: dict[str, Any] = Field(default_factory=dict)
 
-    encoding: dict[str, Any] = Field(
-        default_factory=dict
-    )
+    encoding: dict[str, Any] = Field(default_factory=dict)
 
     statistics: VariableStatistics | None = None
 
@@ -99,9 +85,7 @@ class FileTemporalCoverage(BaseModel):
 
     observation_count: int = Field(ge=1)
 
-    evidence: Literal[
-        "decoded_file_coordinate"
-    ] = "decoded_file_coordinate"
+    evidence: Literal["decoded_file_coordinate"] = "decoded_file_coordinate"
 
 
 class ScientificFileMetadata(BaseModel):
@@ -113,9 +97,7 @@ class ScientificFileMetadata(BaseModel):
 
     local_path: str
 
-    content_sha256: str = Field(
-        pattern=r"^[a-f0-9]{64}$"
-    )
+    content_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
 
     file_size_bytes: int = Field(ge=0)
 
@@ -141,27 +123,17 @@ class ScientificFileMetadata(BaseModel):
 
     title: str | None = None
 
-    dimensions: dict[str, int] = Field(
-        default_factory=dict
-    )
+    dimensions: dict[str, int] = Field(default_factory=dict)
 
-    coordinates: list[
-        ScientificVariableMetadata
-    ] = Field(default_factory=list)
+    coordinates: list[ScientificVariableMetadata] = Field(default_factory=list)
 
-    variables: list[
-        ScientificVariableMetadata
-    ] = Field(default_factory=list)
+    variables: list[ScientificVariableMetadata] = Field(default_factory=list)
 
-    global_attributes: dict[str, Any] = Field(
-        default_factory=dict
-    )
+    global_attributes: dict[str, Any] = Field(default_factory=dict)
 
     temporal_coverage: FileTemporalCoverage | None = None
 
-    warnings: list[str] = Field(
-        default_factory=list
-    )
+    warnings: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_association(
@@ -169,14 +141,10 @@ class ScientificFileMetadata(BaseModel):
     ) -> "ScientificFileMetadata":
         if self.association_verified:
             if not self.product_id:
-                raise ValueError(
-                    "Verified association requires a product ID"
-                )
+                raise ValueError("Verified association requires a product ID")
 
             if not self.association_evidence:
-                raise ValueError(
-                    "Verified association requires evidence"
-                )
+                raise ValueError("Verified association requires evidence")
 
         return self
 
@@ -200,6 +168,4 @@ class ScientificFileEntry(BaseModel):
 
 
 class ScientificManifest(BaseModel):
-    files: list[ScientificFileEntry] = Field(
-        default_factory=list
-    )
+    files: list[ScientificFileEntry] = Field(default_factory=list)

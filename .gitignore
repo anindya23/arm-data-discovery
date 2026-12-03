@@ -5,8 +5,10 @@ __pycache__/
 build/
 dist/
 
-# Environment files
+# Environment and credentials
 .env
+.env.*
+!.env.example
 .venv/
 venv/
 
@@ -25,19 +27,30 @@ htmlcov/
 .idea/
 
 # Logs
-logs/
+/logs/
 *.log
 
-# Scientific datasets
-data/raw/
-data/processed/
-data/evaluation/
-data/reports/
-data/fixtures/
+# Generated scientific data
+/data/raw/
+/data/processed/
+/data/reports/
+/data/backups/
+/data/fixtures/
+/data/evaluation/
 
 # ML artifacts -- future phases
-mlruns/
-mlartifacts/
+/mlruns/
+/mlartifacts/
 /models/
-checkpoints/
+/checkpoints/
 *.gguf
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/htmlcov/

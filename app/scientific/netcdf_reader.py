@@ -80,18 +80,55 @@ def classify_variable(
     auxiliary_names: set[str],
 ) -> VariableRole:
 
+    normalized_name = name.lower()
+
+    standard_name = str(variable.attrs.get("standard_name", "")).lower()
+
+    axis = str(variable.attrs.get("axis", "")).upper()
+
     if name in coordinate_names:
         return "coordinate"
 
     if (
-        name.lower().startswith("qc_")
+        normalized_name.startswith("qc_")
+        or normalized_name.endswith("_qc")
         or "flag_masks" in variable.attrs
         or "flag_values" in variable.attrs
     ):
         return "quality_control"
 
+    if normalized_name in {
+        "base_time",
+        "time_offset",
+        "time_bounds",
+        "time_bnds",
+    }:
+        return "auxiliary"
+
     if name in auxiliary_names:
         return "auxiliary"
+
+    if standard_name in {
+        "time",
+        "latitude",
+        "longitude",
+        "altitude",
+        "height",
+    }:
+        return "coordinate"
+
+    if axis in {"T", "X", "Y", "Z"}:
+        return "coordinate"
+
+    if variable.ndim == 0 and normalized_name in {
+        "lat",
+        "lon",
+        "alt",
+        "latitude",
+        "longitude",
+        "altitude",
+    }:
+        return "coordinate"
 
     return "measurement"
 
@@ -145,7 +182,9 @@ class NetCDFReader:
             role=role,
             standard_name=optional_text(variable.attrs.get("standard_name")),
             long_name=optional_text(variable.attrs.get("long_name")),
-            units=optional_text(variable.attrs.get("units")),
+            units=optional_text(
+                variable.attrs.get("units") or variable.encoding.get("units")
+            ),
             dimensions=[str(dim) for dim in variable.dims],
             shape=list(variable.shape),
             dtype=str(variable.dtype),
@@ -345,7 +384,9 @@ class NetCDFReader:
                 inspected_at=datetime.now(UTC),
                 source_kind=("synthetic" if synthetic else "unknown"),
                 product_id=optional_text(attrs.get("product_id")),
-                datastream=optional_text(attrs.get("datastream")),
+                datastream=optional_text(
+                    attrs.get("datastream") or attrs.get("datastream_id")
+                ),
                 site=optional_text(attrs.get("site")),
                 title=optional_text(attrs.get("title")),
                 dimensions={

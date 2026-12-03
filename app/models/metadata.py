@@ -93,10 +93,8 @@ class ARMMetadata(BaseModel):
 
     provenance: SourceProvenance
 
-    additional_sources: list[SourceProvenance] = Field(
-        default_factory=list
-    )
-    
+    additional_sources: list[SourceProvenance] = Field(default_factory=list)
+
     @property
     def searchable_text(self) -> str:
         parts = [

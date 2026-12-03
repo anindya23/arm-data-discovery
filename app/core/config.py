@@ -60,6 +60,8 @@ class Settings(BaseSettings):
         gt=0,
     )
 
+    product_catalog_path: Path = Path("data/processed/metadata_deduplicated.jsonl")
+
     raw_metadata_dir: Path = Path("data/raw/metadata")
 
     processed_data_dir: Path = Path("data/processed")
