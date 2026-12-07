@@ -68,6 +68,70 @@ class Settings(BaseSettings):
 
     reports_dir: Path = Path("data/reports")
 
+    # PostgreSQL
+    database_url: str = (
+        "postgresql+psycopg://arm_user:Ani?/Roy83@127.0.0.1:5433/arm_discovery"
+    )
+
+    # Retrieval catalog
+    retrieval_catalog_path: Path = Path("data/processed/metadata_enriched.jsonl")
+
+    scientific_catalog_path: Path = Path("data/processed/scientific_files.jsonl")
+
+    # Embeddings
+    embedding_model_name: str = "BAAI/bge-small-en-v1.5"
+
+    embedding_dimension: int = Field(
+        default=384,
+        gt=0,
+    )
+
+    embedding_batch_size: int = Field(
+        default=8,
+        gt=0,
+    )
+
+    embedding_max_length: int = Field(
+        default=512,
+        gt=0,
+    )
+
+    # Reranker
+    reranker_model_name: str = "BAAI/bge-reranker-base"
+
+    reranker_batch_size: int = Field(
+        default=4,
+        gt=0,
+    )
+
+    reranker_max_length: int = Field(
+        default=512,
+        gt=0,
+    )
+
+    # Execution
+    model_device: str = "cpu"
+
+    model_cpu_threads: int = Field(
+        default=2,
+        gt=0,
+    )
+
+    model_cache_dir: Path = Path("data/models")
+
+    # Retrieval
+    bm25_top_k: int = Field(default=20, gt=0)
+
+    dense_top_k: int = Field(default=20, gt=0)
+
+    rrf_k: int = Field(default=60, gt=0)
+
+    rerank_top_k: int = Field(default=10, gt=0)
+
+    final_top_k: int = Field(default=5, gt=0)
+
+    enable_reranker: bool = True
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
