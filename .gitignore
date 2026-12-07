@@ -37,12 +37,15 @@ htmlcov/
 /data/backups/
 /data/fixtures/
 /data/evaluation/
+/data/indexes/
+/data/models/
 
 # ML artifacts -- future phases
 /mlruns/
 /mlartifacts/
 /models/
 /checkpoints/
+*.safetensors
 *.gguf
 
 # Python artifacts
