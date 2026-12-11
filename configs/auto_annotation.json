@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "random_seed": 42,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "cross_encoder_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "embedding_batch_size": 8,
+  "cross_encoder_batch_size": 4,
+  "cpu_threads": 2,
+  "llm_enabled": true,
+  "llm_temperature": 0.0,
+  "llm_max_tokens": 512,
+  "llm_max_retry_tokens": 2048,
+  "llm_max_document_chars": 6000,
+  "llm_retries": 2,
+  "llm_min_confidence": 0.85,
+  "semantic_high_similarity": 0.85,
+  "cross_encoder_high_score": 0.90,
+  "allow_abstention": true
+}
