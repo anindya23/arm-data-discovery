@@ -132,6 +132,33 @@ class Settings(BaseSettings):
 
     enable_reranker: bool = True
 
+    # Phase 4 Addition
+    training_catalog_path: Path = Path("data/processed/metadata_enriched.jsonl")
+
+    training_data_dir: Path = Path("data/training")
+
+    annotation_data_dir: Path = Path("data/annotations")
+
+    dataset_reports_dir: Path = Path("data/reports/datasets")
+
+    training_config_path: Path = Path("configs/training_dataset.json")
+
+    annotation_enabled: bool = True
+
+    annotation_config_path: Path = Path("configs/auto_annotation.json")
+
+    annotation_checkpoint_dir: Path = Path("data/annotations/checkpoints")
+
+    llm_base_url: str = "http://127.0.0.1:8080/v1"
+
+    llm_model: str = "qwen2.5-3b-instruct"
+
+    llm_timeout_seconds: int = 900
+
+    annotation_mlflow_uri: str = "sqlite:///data/annotations/mlflow.db"
+
+    annotation_experiment: str = "arm-scientific-annotation"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

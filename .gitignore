@@ -1,4 +1,4 @@
-# Python
+# Python build and bytecode artifacts
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -12,17 +12,18 @@ dist/
 .venv/
 venv/
 
-# Test and development caches
+# Testing, coverage and development caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# IDE
+# IDE and editor settings
 .vscode/
 .idea/
 
@@ -30,7 +31,7 @@ htmlcov/
 /logs/
 *.log
 
-# Generated scientific data
+# Generated scientific data and datasets
 /data/raw/
 /data/processed/
 /data/reports/
@@ -38,22 +39,16 @@ htmlcov/
 /data/fixtures/
 /data/evaluation/
 /data/indexes/
+/data/training/
+/data/annotations/
 /data/models/
 
-# ML artifacts -- future phases
-/mlruns/
-/mlartifacts/
+# Model weights and checkpoints
 /models/
 /checkpoints/
 *.safetensors
 *.gguf
 
-# Python artifacts
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-/htmlcov/
+# MLflow tracking and artifacts
+/mlruns/
+/mlartifacts/
