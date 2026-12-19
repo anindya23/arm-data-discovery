@@ -60,12 +60,12 @@ def main() -> None:
 
         fig, ax = plt.subplots(figsize=(10, 5))
 
-        dataset["sensible_heat_flux"].plot(
+        dataset["sensible_heat_flux"].plot.line(
             ax=ax,
             label="Sensible heat flux",
         )
 
-        dataset["latent_heat_flux"].plot(
+        dataset["latent_heat_flux"].plot.line(
             ax=ax,
             label="Latent heat flux",
         )
@@ -91,12 +91,12 @@ def main() -> None:
 
         fig, ax = plt.subplots(figsize=(10, 5))
 
-        temperature_c.sel(height=30).plot(
+        temperature_c.sel(height=30).plot.line(
             ax=ax,
             label="Original",
         )
 
-        clean_temperature.sel(height=30).plot(
+        clean_temperature.sel(height=30).plot.line(
             ax=ax,
             label="QC filtered",
         )

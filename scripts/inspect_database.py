@@ -38,7 +38,7 @@ def main() -> None:
         print("\n=== DATABASE INVENTORY ===")
 
         for label, query in queries.items():
-            count = session.execute(text(query)).scalar_one()
+            count: int = session.execute(text(query)).scalar_one()
 
             print(f"{label}: {count}")
 

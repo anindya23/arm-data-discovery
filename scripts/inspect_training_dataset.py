@@ -70,11 +70,11 @@ def main() -> None:
 
     print("\n=== QUERY LENGTH ===")
 
-    print(query_frame["query"].str.split().str.len().describe())
+    print(query_frame["query"].str.split().map(len, na_action="ignore").describe())
 
     print("\n=== DOCUMENT LENGTH ===")
 
-    print(document_frame["text"].str.split().str.len().describe())
+    print(document_frame["text"].str.split().map(len, na_action="ignore").describe())
 
     print("\n=== ANNOTATION STATUS ===")
 

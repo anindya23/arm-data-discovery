@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -176,7 +177,7 @@ def write_sample_netcdf(path: Path) -> Path:
 
     dataset = create_sample_dataset()
 
-    encoding = {
+    encoding: dict[str, dict[str, Any]] = {
         "air_temperature": {
             "zlib": True,
             "complevel": 4,

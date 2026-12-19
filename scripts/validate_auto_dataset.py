@@ -139,7 +139,7 @@ def main() -> None:
             if pair.query != query.query or pair.document != document.text:
                 raise ValueError("Training text mismatch")
 
-        seen_triplets = set()
+        seen_triplets: set[tuple[str, str, str]] = set()
 
         for triplet in triplets:
             positive = pair_map[
@@ -156,16 +156,16 @@ def main() -> None:
                 )
             ]
 
-            key = (
+            triplet_key = (
                 triplet.query_id,
                 triplet.positive_document_id,
                 triplet.negative_document_id,
             )
 
-            if key in seen_triplets:
+            if triplet_key in seen_triplets:
                 raise ValueError("Duplicate triplet")
 
-            seen_triplets.add(key)
+            seen_triplets.add(triplet_key)
 
             if positive.label != 2 or negative.label != 0:
                 raise ValueError("Invalid triplet labels")
