@@ -1,0 +1,43 @@
+# Git
+.git
+
+# Python environments
+.venv/
+venv/
+
+# Python caches
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+**/.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Scientific data and generated artifacts
+data/
+models/
+checkpoints/
+*.gguf
+*.safetensors
+*.zip
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Logs
+*.log

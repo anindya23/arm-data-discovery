@@ -1,0 +1,30 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+RUN groupadd --gid 10001 arm \
+    && useradd --uid 10001 \
+       --gid arm \
+       --create-home arm
+
+COPY requirements-phase1.lock.txt .
+
+RUN pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cpu \
+    "torch==2.15.0+cpu"
+
+RUN pip install --no-cache-dir \
+    -r requirements-phase1.lock.txt
+
+COPY --chown=arm:arm app/ ./app/
+COPY --chown=arm:arm scripts/ ./scripts/
+COPY --chown=arm:arm configs/ ./configs/
+COPY --chown=arm:arm migrations/ ./migrations/
+COPY --chown=arm:arm alembic.ini ./
+
+USER arm
+
+CMD ["python", "-m", "scripts.phase1_worker"]
