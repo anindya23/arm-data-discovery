@@ -1,0 +1,8 @@
+-r requirements-phase1-production.txt
+
+# Testing
+pytest>=8,<10
+
+# Static code analysis
+ruff>=0.9,<1
+mypy>=1.10,<2

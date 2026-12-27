@@ -12,6 +12,13 @@ dist/
 .venv/
 venv/
 
+# Phase 1 production environment
+.venv-phase1/
+.env.phase1
+
+# Allow the public configuration template
+!/.env.phase1.example
+
 # Testing, coverage and development caches
 .pytest_cache/
 .mypy_cache/
