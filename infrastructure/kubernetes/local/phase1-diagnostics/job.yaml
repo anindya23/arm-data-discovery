@@ -1,0 +1,94 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  generateName: phase1-config-check-
+  namespace: arm-data
+
+  labels:
+    app.kubernetes.io/name: arm-data-discovery
+    app.kubernetes.io/component: diagnostics
+
+spec:
+
+  completions: 1
+  parallelism: 1
+
+  backoffLimit: 0
+  activeDeadlineSeconds: 180
+  ttlSecondsAfterFinished: 3600
+
+  template:
+
+    metadata:
+      labels:
+        app: phase1-config-check
+
+    spec:
+
+      restartPolicy: Never
+
+      serviceAccountName: phase1-diagnostics
+
+      automountServiceAccountToken: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+
+        - name: configuration-check
+
+          image: arm-phase1-config-check:v1
+
+          imagePullPolicy: Never
+
+          envFrom:
+
+            - configMapRef:
+                name: phase1-runtime-config
+
+          env:
+
+            - name: PHASE1_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: phase1-db-client
+                  key: DATABASE_URL
+
+            - name: PHASE1_S3_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: phase1-s3-client
+                  key: AWS_ACCESS_KEY_ID
+
+            - name: PHASE1_S3_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: phase1-s3-client
+                  key: AWS_SECRET_ACCESS_KEY
+
+          resources:
+
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+
+          securityContext:
+
+            allowPrivilegeEscalation: false
+
+            readOnlyRootFilesystem: true
+
+            capabilities:
+              drop:
+                - ALL

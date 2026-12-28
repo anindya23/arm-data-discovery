@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: phase1-runtime-config
+  namespace: arm-data
+
+  labels:
+    app.kubernetes.io/name: arm-data-discovery
+    app.kubernetes.io/component: phase1-ingestion
+
+data:
+
+  # Application
+  PHASE1_ENVIRONMENT: "local"
+  PHASE1_LOG_LEVEL: "INFO"
+
+  # PostgreSQL connection pool
+  PHASE1_DB_POOL_SIZE: "3"
+  PHASE1_DB_MAX_OVERFLOW: "2"
+  PHASE1_DB_POOL_TIMEOUT_SECONDS: "30"
+
+  # MinIO
+  PHASE1_S3_ENDPOINT_URL: "http://minio:9000"
+  PHASE1_S3_BUCKET: "arm-raw-metadata"
+  PHASE1_S3_REGION: "us-east-1"
+
+  # HTTP ingestion
+  PHASE1_FETCH_CONCURRENCY: "3"
+  PHASE1_GLOBAL_REQUEST_RATE: "1.0"
+  PHASE1_HTTP_TIMEOUT_SECONDS: "30"
+  PHASE1_HTTP_MAX_RESPONSE_BYTES: "10485760"
+
+  # Retry
+  PHASE1_MAX_ATTEMPTS: "4"
+  PHASE1_RETRY_BASE_SECONDS: "2"
+  PHASE1_RETRY_MAX_SECONDS: "60"
+
+  # Distributed task queue
+  PHASE1_TASK_LEASE_SECONDS: "300"
