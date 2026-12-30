@@ -1,3 +1,23 @@
 # Configuration and validation
 pydantic>=2.7,<3
 pydantic-settings>=2.2,<3
+
+# PostgreSQL
+psycopg[binary]>=3.1,<4
+
+# S3-compatible object storage
+boto3>=1.34,<2
+
+# Retry and fault tolerance
+tenacity>=8,<10
+
+
+# Additional regression test dependencies
+httpx==0.28.1
+lxml==6.1.3
+netCDF4==1.7.5.1.post1
+numpy==2.4.6
+rank-bm25==0.2.2
+scipy==1.17.1
+SQLAlchemy==2.1.10
+xarray==2026.9.0
